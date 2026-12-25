@@ -124,7 +124,8 @@ html[lang="en"] .inline-ar { display: none; }
   <h2>2. Data Storage &amp; Cloud Sync</h2>
   <ul>
     <li><strong>Local Storage:</strong> By default, your profile, workout history, and cached exercise videos/audio are stored locally on your device to enable fast offline playback.</li>
-    <li><strong>Cloud Backup (When Signed In):</strong> When you sign in, your workout progress, body stats, and preferences are securely synced using <strong>Google Firebase (Cloud Firestore)</strong> and optionally Apple <strong>iCloud Key-Value Storage</strong> so you can restore your progress on another device.</li>
+    <li><strong>Cloud Backup (When Signed In):</strong> When you sign in, your workout progress, body stats, and preferences are securely synced using <strong>Google Firebase (Realtime Database)</strong> and Apple <strong>iCloud Key-Value Storage</strong> so you can restore your progress on another device.</li>
+    <li><strong>Anonymous Usage Analytics:</strong> ActiPeak uses <strong>Firebase Analytics</strong> to collect aggregated, non-personally identifiable usage and diagnostic data (such as app stability and feature usage) solely to improve performance and user experience. This data is not linked to your identity and is never used for advertising or cross-app tracking.</li>
   </ul>
 
   <h2>3. Photo Library Access</h2>
@@ -139,7 +140,7 @@ html[lang="en"] .inline-ar { display: none; }
   <h2>6. Account &amp; Data Deletion</h2>
   <p>You are always in control of your data:</p>
   <ul>
-    <li>Inside the app, go to <strong>Settings → Account Management → Delete Account</strong> to permanently delete your authentication account, cloud backup in Firestore, iCloud sync data, and local profile/progress data.</li>
+    <li>Inside the app, go to <strong>Settings → Account Management → Delete Account</strong> to permanently delete your authentication account, cloud backup in Firebase Realtime Database, iCloud sync data, and local profile/progress data.</li>
     <li>If you use ActiPeak without signing in, you can reset your local progress in Settings or uninstall the app to remove all local data.</li>
     <li>You may also request assistance with data deletion by emailing <a class="support-email-link" data-show-address="true" href="mailto:actipeak.app@gmail.com">actipeak.app@gmail.com</a>.</li>
   </ul>
@@ -173,7 +174,8 @@ html[lang="en"] .inline-ar { display: none; }
   <h2>2. تخزين البيانات والمزامنة السحابية</h2>
   <ul>
     <li><strong>التخزين المحلي:</strong> يتم حفظ ملفك الشخصي وسجل تمارينك وكاش الفيديوهات والصوتيات محلياً على جهازك لتعمل التمارين بسرعة وبدون إنترنت.</li>
-    <li><strong>النسخ الاحتياطي السحابي (عند تسجيل الدخول):</strong> عند تسجيل الدخول، تُزامَن بيانات تقدمك وقياساتك وإعداداتك بأمان عبر <strong>Google Firebase (Cloud Firestore)</strong> وعبر خدمة <strong>iCloud</strong> من Apple لتتمكن من استعادتها على أي جهاز آخر.</li>
+    <li><strong>النسخ الاحتياطي السحابي (عند تسجيل الدخول):</strong> عند تسجيل الدخول، تُزامَن بيانات تقدمك وقياساتك وإعداداتك بأمان عبر <strong>Google Firebase (Realtime Database)</strong> وعبر خدمة <strong>iCloud Key-Value Storage</strong> من Apple لتتمكن من استعادتها على أي جهاز آخر.</li>
+    <li><strong>تحليلات الاستخدام المجهولة:</strong> يستخدم ActiPeak خدمة <strong>Firebase Analytics</strong> لجمع إحصائيات استخدام وأداء عامة وغير مرتبطة بهويتك الشخصية بهدف تحسين استقرار التطبيق وتجربة المستخدم فقط، ولا تُستخدم هذه البيانات أبداً للإعلانات أو للتتبّع عبر التطبيقات.</li>
   </ul>
 
   <h2>3. الوصول إلى مكتبة الصور</h2>
@@ -188,7 +190,7 @@ html[lang="en"] .inline-ar { display: none; }
   <h2>6. حذف الحساب والبيانات</h2>
   <p>أنت تملك التحكم الكامل ببياناتك دائماً:</p>
   <ul>
-    <li>من داخل التطبيق، انتقل إلى <strong>الإعدادات ← إدارة الحساب ← حذف الحساب نهائياً</strong> لحذف حسابك وجميع بياناتك السحابية في Firestore وiCloud وبياناتك المحلية بشكل دائم.</li>
+    <li>من داخل التطبيق، انتقل إلى <strong>الإعدادات ← إدارة الحساب ← حذف الحساب نهائياً</strong> لحذف حسابك وجميع بياناتك السحابية في Firebase Realtime Database وiCloud وبياناتك المحلية بشكل دائم.</li>
     <li>إذا كنت تستخدم التطبيق دون تسجيل دخول، يمكنك إعادة ضبط التقدم المحلي من الإعدادات أو حذف التطبيق لإزالة جميع البيانات المحلية.</li>
     <li>يمكنك أيضاً طلب المساعدة في حذف البيانات عبر البريد الإلكتروني: <a class="support-email-link" data-show-address="true" href="mailto:actipeak.app@gmail.com">actipeak.app@gmail.com</a></li>
   </ul>
