@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — ActiPeak</title>
+  <style>
+:root {
+  --bg: #070b14;
+  --card: rgba(15, 23, 42, 0.82);
+  --border: rgba(0, 209, 240, 0.28);
+  --cyan: #00d1f0;
+  --pink: #f53b85;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Tahoma, Arial, sans-serif;
+  background: radial-gradient(circle at 12% 10%, rgba(0, 209, 240, 0.14), transparent 36%),
+              radial-gradient(circle at 88% 18%, rgba(245, 59, 133, 0.14), transparent 38%),
+              var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  min-height: 100vh;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 64px; }
+header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px; padding: 16px 20px; margin-bottom: 28px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); backdrop-filter: blur(14px);
+}
+.brand {
+  font-size: 1.35rem; font-weight: 800; letter-spacing: 0.4px;
+  background: linear-gradient(90deg, var(--cyan), var(--pink));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 0.94rem; }
+nav a { color: var(--text); opacity: 0.85; font-weight: 600; }
+nav a.active, nav a:hover { color: var(--cyan); opacity: 1; text-decoration: none; }
+.lang-btn {
+  border: 1px solid var(--border); background: rgba(0, 209, 240, 0.12);
+  color: var(--text); font-weight: 700; font-size: 0.88rem;
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+}
+.lang-btn:hover { background: rgba(0, 209, 240, 0.24); }
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px 26px; margin-bottom: 20px;
+  backdrop-filter: blur(12px);
+}
+h1 { font-size: 1.85rem; margin-bottom: 8px; line-height: 1.3; }
+h2 { font-size: 1.2rem; color: var(--cyan); margin: 22px 0 8px; }
+p { color: #dbe5f1; margin-bottom: 12px; }
+ul { padding-inline-start: 22px; margin-bottom: 14px; color: #dbe5f1; }
+li { margin-bottom: 8px; }
+.meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+.badge {
+  display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 4px 12px;
+  border-radius: 999px; border: 1px solid rgba(245, 59, 133, 0.45);
+  background: rgba(245, 59, 133, 0.14); color: #ffd1e3; margin-bottom: 12px;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+.tile {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px; padding: 18px; transition: border-color .2s;
+}
+.tile:hover { border-color: var(--cyan); }
+.tile h3 { font-size: 1.05rem; margin-bottom: 6px; color: #fff; }
+.tile p { font-size: 0.92rem; color: var(--muted); margin-bottom: 10px; }
+.cta {
+  display: inline-block; margin-top: 8px; padding: 11px 22px; border-radius: 999px;
+  font-weight: 700; color: #fff;
+  background: linear-gradient(90deg, #2b6bf3, #a63bd6);
+}
+.cta:hover { opacity: 0.92; text-decoration: none; }
+details {
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 12px; background: rgba(255,255,255,0.02);
+}
+summary { font-weight: 700; cursor: pointer; color: #fff; }
+details p { margin-top: 10px; margin-bottom: 0; color: #cbd5e1; }
+footer {
+  text-align: center; color: var(--muted); font-size: 0.86rem; margin-top: 28px;
+}
+[data-lang="ar"] { display: none; }
+html[lang="ar"] [data-lang="en"] { display: none; }
+html[lang="ar"] [data-lang="ar"] { display: block; }
+html[lang="ar"] .inline-en { display: none; }
+html[lang="en"] .inline-ar { display: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="index.html" class="brand">ActiPeak</a>
+      <nav>
+        <a href="index.html"><span class="inline-en">Home</span><span class="inline-ar">الرئيسية</span></a>
+        <a href="privacy.html"><span class="inline-en">Privacy</span><span class="inline-ar">الخصوصية</span></a>
+        <a href="terms.html" class="active"><span class="inline-en">Terms</span><span class="inline-ar">الشروط</span></a>
+        <a href="help.html"><span class="inline-en">Help</span><span class="inline-ar">المساعدة</span></a>
+        <button id="langToggle" class="lang-btn" onclick="toggleLang()">العربية</button>
+      </nav>
+    </header>
+
+    <main data-lang="en">
+      
+<article class="card">
+  <h1>Terms of Service</h1>
+  <p class="meta">Effective Date: December 25, 2026 • App: ActiPeak (iOS)</p>
+  <p>By downloading or using <strong>ActiPeak</strong>, you agree to these Terms of Service. If you do not agree, please discontinue use of the app.</p>
+
+  <h2>1. General Fitness &amp; Wellness Disclaimer (Not Medical Advice)</h2>
+  <p>All workout routines, 3D exercise demonstrations, audio instructions, BMI estimates, calorie calculations, and breathing sessions provided in ActiPeak are for <strong>general fitness, wellness, and informational purposes only</strong>. ActiPeak is not a medical device and does not provide medical advice, diagnosis, or treatment.</p>
+  <ul>
+    <li>Consult a qualified physician or healthcare professional before beginning any new exercise program, especially if you have pre-existing medical conditions, injuries, cardiovascular concerns, or are pregnant or postpartum.</li>
+    <li>Listen to your body, maintain proper form, stay hydrated, and stop immediately if you feel pain, dizziness, or shortness of breath. You participate in all workouts at your own discretion and risk.</li>
+  </ul>
+
+  <h2>2. Accounts &amp; Acceptable Use</h2>
+  <ul>
+    <li>You are responsible for maintaining the confidentiality of your sign-in credentials if you create an account.</li>
+    <li>You agree to use ActiPeak for personal, non-commercial fitness purposes only and not to attempt to reverse-engineer, scrape, redistribute, or misuse app media or cloud services.</li>
+  </ul>
+
+  <h2>3. Intellectual Property</h2>
+  <p>All 3D exercise animations, voiceovers, anatomical muscle illustrations, workout plans, app design, and trademarks associated with ActiPeak are protected by applicable copyright and intellectual property laws and may not be copied or redistributed without prior written permission.</p>
+
+  <h2>4. Service Availability &amp; Updates</h2>
+  <p>We strive to keep ActiPeak reliable and continuously improve its content. We may update, modify, or discontinue features or workout plans from time to time without prior notice.</p>
+
+  <h2>5. Limitation of Liability</h2>
+  <p>To the fullest extent permitted by applicable law, ActiPeak and its creators shall not be liable for any direct, indirect, incidental, or consequential damages or physical injuries arising from the use or inability to use the app.</p>
+
+  <h2>6. Account Termination</h2>
+  <p>You may delete your account at any time from within the app under <strong>Settings → Account Management → Delete Account</strong>.</p>
+
+  <h2>7. Contact</h2>
+  <p>Questions about these Terms? Contact us at <a class="support-email-link" data-show-address="true" href="mailto:actipeak.app@gmail.com">actipeak.app@gmail.com</a>.</p>
+</article>
+
+    </main>
+
+    <main data-lang="ar">
+      
+<article class="card">
+  <h1>شروط الاستخدام</h1>
+  <p class="meta">تاريخ السريان: 25 ديسمبر 2026 • التطبيق: ActiPeak (iOS)</p>
+  <p>بتحميلك أو استخدامك لتطبيق <strong>ActiPeak</strong>، فإنك توافق على شروط الاستخدام الموضّحة أدناه. إذا كنت لا توافق عليها، يُرجى التوقف عن استخدام التطبيق.</p>
+
+  <h2>1. إخلاء المسؤولية اللياقية (ليس استشارة طبية)</h2>
+  <p>جميع التمارين الرياضية، الفيديوهات التوضيحية ثلاثية الأبعاد، التوجيهات الصوتية، حسابات مؤشر كتلة الجسم (BMI) والسعرات، وجلسات التنفس داخل ActiPeak هي <strong>لأغراض اللياقة العامة والنشاط البدني والمعلومات فقط</strong>، ولا تُعد استشارة طبية أو تشخيصاً أو علاجاً.</p>
+  <ul>
+    <li>يُنصح باستشارة طبيب مختص قبل البدء بأي برنامج رياضي جديد، خاصةً في حال وجود حالات صحية سابقة أو إصابات أو مشاكل قلبية أو أثناء الحمل وبعد الولادة.</li>
+    <li>استمع لجسدك وحافظ على الأداء السليم وتوقّف فوراً عند الشعور بألم أو دوار أو ضيق نفس. ممارستك للتمارين تتم على مسؤوليتك الشخصية.</li>
+  </ul>
+
+  <h2>2. الحساب والاستخدام المقبول</h2>
+  <ul>
+    <li>في حال إنشاء حساب، تتحمل مسؤولية الحفاظ على سرية بيانات دخولك.</li>
+    <li>يُسمح باستخدام ActiPeak لأغراض اللياقة الشخصية غير التجارية فقط، ولا يُسمح بنسخ أو إعادة نشر الفيديوهات أو الصوتيات أو محتوى الخطط التدريبية دون إذن خطي مسبق.</li>
+  </ul>
+
+  <h2>3. الملكية الفكرية</h2>
+  <p>جميع الفيديوهات ثلاثية الأبعاد والتعليقات الصوتية والرسوم التشريحية للعضلات وتصاميم الواجهة والعلامة التجارية لـ ActiPeak محمية بموجب قوانين حقوق النشر والملكية الفكرية.</p>
+
+  <h2>4. توفر الخدمة والتحديثات</h2>
+  <p>نسعى باستمرار لتطوير التطبيق وتحسين محتواه، وقد نقوم بتحديث أو تعديل الخطط والميزات من وقت لآخر لضمان أفضل تجربة للمستخدم.</p>
+
+  <h2>5. حدود المسؤولية</h2>
+  <p>إلى أقصى حد يسمح به القانون المعمول به، لا يتحمل تطبيق ActiPeak أو مطوّروه أي مسؤولية عن أي إصابات جسدية أو أضرار مباشرة أو غير مباشرة ناتجة عن استخدام التطبيق أو عدم القدرة على استخدامه.</p>
+
+  <h2>6. إنهاء وحذف الحساب</h2>
+  <p>يمكنك حذف حسابك وجميع بياناتك في أي وقت من داخل التطبيق عبر <strong>الإعدادات ← إدارة الحساب ← حذف الحساب نهائياً</strong>.</p>
+
+  <h2>7. التواصل</h2>
+  <p>للاستفسار حول شروط الاستخدام، تواصل معنا عبر: <a class="support-email-link" data-show-address="true" href="mailto:actipeak.app@gmail.com">actipeak.app@gmail.com</a></p>
+</article>
+
+    </main>
+
+    <footer>
+      <p>© 2026 ActiPeak. <span class="inline-en">All rights reserved.</span><span class="inline-ar">جميع الحقوق محفوظة.</span></p>
+    </footer>
+  </div>
+  <script>
+// ⚙️ عدّل بريد الدعم الإلكتروني هنا مرة واحدة ليظهر تلقائياً في كل الصفحات (أو استبدل actipeak.app@gmail.com في الملفات)
+const SUPPORT_EMAIL = "actipeak.app@gmail.com";
+
+function applyLang(lang) {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+  const btn = document.getElementById("langToggle");
+  if (btn) btn.textContent = (lang === "ar") ? "English" : "العربية";
+  try { localStorage.setItem("actipeak_lang", lang); } catch(e) {}
+}
+
+function toggleLang() {
+  const next = (document.documentElement.lang === "ar") ? "en" : "ar";
+  applyLang(next);
+}
+
+(function init() {
+  document.querySelectorAll(".support-email-link").forEach(el => {
+    el.href = "mailto:" + SUPPORT_EMAIL;
+    if (el.dataset.showAddress === "true") el.textContent = SUPPORT_EMAIL;
+  });
+  let saved = null;
+  try { saved = localStorage.getItem("actipeak_lang"); } catch(e) {}
+  const browserAr = (navigator.language || "").toLowerCase().startsWith("ar");
+  applyLang(saved || (browserAr ? "ar" : "en"));
+})();
+</script>
+</body>
+</html>

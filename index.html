@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home — ActiPeak</title>
+  <style>
+:root {
+  --bg: #070b14;
+  --card: rgba(15, 23, 42, 0.82);
+  --border: rgba(0, 209, 240, 0.28);
+  --cyan: #00d1f0;
+  --pink: #f53b85;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --radius: 18px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Tahoma, Arial, sans-serif;
+  background: radial-gradient(circle at 12% 10%, rgba(0, 209, 240, 0.14), transparent 36%),
+              radial-gradient(circle at 88% 18%, rgba(245, 59, 133, 0.14), transparent 38%),
+              var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  min-height: 100vh;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 64px; }
+header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px; padding: 16px 20px; margin-bottom: 28px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); backdrop-filter: blur(14px);
+}
+.brand {
+  font-size: 1.35rem; font-weight: 800; letter-spacing: 0.4px;
+  background: linear-gradient(90deg, var(--cyan), var(--pink));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 0.94rem; }
+nav a { color: var(--text); opacity: 0.85; font-weight: 600; }
+nav a.active, nav a:hover { color: var(--cyan); opacity: 1; text-decoration: none; }
+.lang-btn {
+  border: 1px solid var(--border); background: rgba(0, 209, 240, 0.12);
+  color: var(--text); font-weight: 700; font-size: 0.88rem;
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+}
+.lang-btn:hover { background: rgba(0, 209, 240, 0.24); }
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px 26px; margin-bottom: 20px;
+  backdrop-filter: blur(12px);
+}
+h1 { font-size: 1.85rem; margin-bottom: 8px; line-height: 1.3; }
+h2 { font-size: 1.2rem; color: var(--cyan); margin: 22px 0 8px; }
+p { color: #dbe5f1; margin-bottom: 12px; }
+ul { padding-inline-start: 22px; margin-bottom: 14px; color: #dbe5f1; }
+li { margin-bottom: 8px; }
+.meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+.badge {
+  display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 4px 12px;
+  border-radius: 999px; border: 1px solid rgba(245, 59, 133, 0.45);
+  background: rgba(245, 59, 133, 0.14); color: #ffd1e3; margin-bottom: 12px;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+.tile {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px; padding: 18px; transition: border-color .2s;
+}
+.tile:hover { border-color: var(--cyan); }
+.tile h3 { font-size: 1.05rem; margin-bottom: 6px; color: #fff; }
+.tile p { font-size: 0.92rem; color: var(--muted); margin-bottom: 10px; }
+.cta {
+  display: inline-block; margin-top: 8px; padding: 11px 22px; border-radius: 999px;
+  font-weight: 700; color: #fff;
+  background: linear-gradient(90deg, #2b6bf3, #a63bd6);
+}
+.cta:hover { opacity: 0.92; text-decoration: none; }
+details {
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 12px; background: rgba(255,255,255,0.02);
+}
+summary { font-weight: 700; cursor: pointer; color: #fff; }
+details p { margin-top: 10px; margin-bottom: 0; color: #cbd5e1; }
+footer {
+  text-align: center; color: var(--muted); font-size: 0.86rem; margin-top: 28px;
+}
+[data-lang="ar"] { display: none; }
+html[lang="ar"] [data-lang="en"] { display: none; }
+html[lang="ar"] [data-lang="ar"] { display: block; }
+html[lang="ar"] .inline-en { display: none; }
+html[lang="en"] .inline-ar { display: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="index.html" class="brand">ActiPeak</a>
+      <nav>
+        <a href="index.html" class="active"><span class="inline-en">Home</span><span class="inline-ar">الرئيسية</span></a>
+        <a href="privacy.html"><span class="inline-en">Privacy</span><span class="inline-ar">الخصوصية</span></a>
+        <a href="terms.html"><span class="inline-en">Terms</span><span class="inline-ar">الشروط</span></a>
+        <a href="help.html"><span class="inline-en">Help</span><span class="inline-ar">المساعدة</span></a>
+        <button id="langToggle" class="lang-btn" onclick="toggleLang()">العربية</button>
+      </nav>
+    </header>
+
+    <main data-lang="en">
+      
+<section class="card">
+  <span class="badge">iOS Fitness App • Home &amp; Gym</span>
+  <h1>ActiPeak — Guided 3D Workouts with Belle &amp; Dav</h1>
+  <p>Personalized weekly workout schedules, 320+ 3D guided exercises with bilingual voice coaching (English &amp; Arabic), cardio &amp; breathing sessions, and detailed progress tracking.</p>
+  <div class="grid">
+    <div class="tile">
+      <h3>Privacy Policy</h3>
+      <p>Learn how ActiPeak protects your profile data, workout progress, and cloud sync privacy.</p>
+      <a href="privacy.html">Read Privacy Policy →</a>
+    </div>
+    <div class="tile">
+      <h3>Terms of Service</h3>
+      <p>Usage terms, general fitness &amp; wellness disclaimer, and account policies.</p>
+      <a href="terms.html">Read Terms →</a>
+    </div>
+    <div class="tile">
+      <h3>Help Center &amp; Support</h3>
+      <p>Answers to common questions about workouts, cloud sync, units, and account management.</p>
+      <a href="help.html">Visit Help Center →</a>
+    </div>
+  </div>
+</section>
+
+    </main>
+
+    <main data-lang="ar">
+      
+<section class="card">
+  <span class="badge">تطبيق لياقة لنظام iOS • المنزل والنادي</span>
+  <h1>ActiPeak — تمارين 3D موجهة مع بيلي وداف</h1>
+  <p>جداول تدريب أسبوعية مخصصة، أكثر من 320 تمريناً ثلاثي الأبعاد مع توجيه صوتي باللغتين العربية والإنجليزية، جلسات كارديو وتنفس، وتقارير تقدم شاملة.</p>
+  <div class="grid">
+    <div class="tile">
+      <h3>سياسة الخصوصية</h3>
+      <p>تعرّف على كيفية حماية بيانات ملفك الشخصي وتقدمك التدريبي والمزامنة السحابية.</p>
+      <a href="privacy.html">قراءة سياسة الخصوصية ←</a>
+    </div>
+    <div class="tile">
+      <h3>شروط الاستخدام</h3>
+      <p>شروط استخدام التطبيق، إخلاء المسؤولية اللياقية، وسياسات الحساب.</p>
+      <a href="terms.html">قراءة الشروط ←</a>
+    </div>
+    <div class="tile">
+      <h3>مركز المساعدة والدعم</h3>
+      <p>إجابات الأسئلة الشائعة حول التمارين، المزامنة السحابية، الوحدات، وإدارة الحساب.</p>
+      <a href="help.html">زيارة مركز المساعدة ←</a>
+    </div>
+  </div>
+</section>
+
+    </main>
+
+    <footer>
+      <p>© 2026 ActiPeak. <span class="inline-en">All rights reserved.</span><span class="inline-ar">جميع الحقوق محفوظة.</span></p>
+    </footer>
+  </div>
+  <script>
+// ⚙️ عدّل بريد الدعم الإلكتروني هنا مرة واحدة ليظهر تلقائياً في كل الصفحات (أو استبدل actipeak.app@gmail.com في الملفات)
+const SUPPORT_EMAIL = "actipeak.app@gmail.com";
+
+function applyLang(lang) {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+  const btn = document.getElementById("langToggle");
+  if (btn) btn.textContent = (lang === "ar") ? "English" : "العربية";
+  try { localStorage.setItem("actipeak_lang", lang); } catch(e) {}
+}
+
+function toggleLang() {
+  const next = (document.documentElement.lang === "ar") ? "en" : "ar";
+  applyLang(next);
+}
+
+(function init() {
+  document.querySelectorAll(".support-email-link").forEach(el => {
+    el.href = "mailto:" + SUPPORT_EMAIL;
+    if (el.dataset.showAddress === "true") el.textContent = SUPPORT_EMAIL;
+  });
+  let saved = null;
+  try { saved = localStorage.getItem("actipeak_lang"); } catch(e) {}
+  const browserAr = (navigator.language || "").toLowerCase().startsWith("ar");
+  applyLang(saved || (browserAr ? "ar" : "en"));
+})();
+</script>
+</body>
+</html>
